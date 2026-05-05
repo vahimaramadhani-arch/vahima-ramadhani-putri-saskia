@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Bermain Sepeda Bersama</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffc0cb, #ff99cc);
+      text-align: center;
+      padding: 50px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: white;
+      text-shadow: 2px 2px 4px #ff4da6;
+    }
+
+    .container {
+      position: relative;
+      height: 300px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #ff66b2;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ff3385;
+      color: white;
+      position: absolute;
+    }
+
+    .message {
+      font-size: 22px;
+      color: white;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .sticker {
+      font-size: 50px;
+      margin: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚴‍♀️ Ayo Bermain Sepeda Bersama! 💕</h1>
+
+  <div class="sticker">🌸 🚲 💖 🌈</div>
+
+  <div class="container" id="area">
+    <button id="yesBtn">Mau 😊</button>
+    <button id="noBtn">Tidak 😢</button>
+  </div>
+
+  <div class="message" id="message">
+    Yeay! Kita akan seru-seruan naik sepeda bersama teman! 🚴‍♂️💖
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+    const area = document.getElementById("area");
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+      const maxX = area.clientWidth - noBtn.offsetWidth;
+      const maxY = area.clientHeight - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+  </script>
+
+</body>
+</html>
